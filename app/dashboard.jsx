@@ -4,14 +4,6 @@ import {RegisterButton} from './planner';
 import {money,number,dateLabel,isoDate,purchasesForYear,tradesForYear,tradeLabel,isSale,rebalance,depositPlan,feeKnown} from './model';
 import {EmptyState,Handle,reorder,TradeTags,Icon,Dialog} from './ui';
 export const initialLayout=['Kerncijfers','Geïnvesteerd vermogen','Allocatie','Inleg per maand','Doelverdeling','Recente transacties','Kostenanalyse','Doelbedrag','Jaaroverzicht'];
-const widgetSizes = {
-  'Kerncijfers': 'wide',
-  'Geïnvesteerd vermogen': 'wide',
-  'Doelverdeling': 'wide',
-  'Doelbedrag': 'compact',
-  'Aankoopritme': 'compact',
-  'Geplande inleg': 'compact',
-};
 const colors=['#a1cfb1','#c4a276','#96b5c5','#ba9caf','#c7c594'];
 const percent=n=>number(Math.round(n*1000)/10)+'%';
 function TargetRow({item, prepare}) {
@@ -235,5 +227,5 @@ export function Dashboard({edit,s,goal,saveGoal,book,add,review,detail,go,calend
       <RegisterButton entry={e} onRegister={registerPlan}/>
     </div>)}</>:<EmptyState title="Nog geen inleg gepland" body="Zet je volgende belegging in de agenda." action="Naar agenda" onAction={()=>go('Agenda')}/>),
  'Aankoopritme':card('Aankoopritme','Historiek',s.recent.length?<><div className="line">Actieve maanden<b>{s.monthly.length}</b></div><div className="line">Gemiddeld per actieve maand<b>{money(s.grossInvested/s.monthly.length)}</b></div><div className="line">Gemiddeld per aankoop<b>{money(s.grossInvested/s.purchaseCount)}</b></div></>:noBuys)};
- return <><div className={custom ? "widgets editing" : "widgets"}>{layout.map((k,i)=><div key={k} className={'widget '+(widgetSizes[k] ?? 'normal')} data-group="widgets" data-idx={i}><div className="widgetTools" aria-hidden={!custom}><div className="widgetClip"><div className="widgetbar"><Handle label={k} group="widgets" index={i} move={j=>setLayout(reorder(layout,i,j))}/><b>{k}</b><button aria-label={'Verwijder widget '+k} onClick={()=>setLayout(layout.filter(v=>v!==k))} title={"Verwijder "+k}>×</button></div></div></div>{widgets[k]}</div>)}</div>{!layout.length&&!custom&&<EmptyState title="Je overzicht is leeg" body="Kies welke cijfers en grafieken je wilt volgen." action="Widgets kiezen" onAction={()=>C(true)}/>}<div className="layoutTools">{custom&&<><h2>Widgets toevoegen</h2><div className="actions">{Object.keys(widgets).filter(k=>!layout.includes(k)).map(k=><button key={k} onClick={()=>setLayout([...layout,k])}>＋ {k}</button>)}</div><p className="sub">Versleep de drie streepjes of gebruik de pijltjestoetsen.</p></>}<button aria-pressed={custom} onClick={()=>{C(!custom);if(custom)notify('Indeling bijgewerkt.')}}>{custom?'Indeling afronden':'Overzicht aanpassen'}</button></div></>
+ return <><div className={custom ? "widgets editing" : "widgets"}>{layout.map((k,i)=><div key={k} className={'widget '+(['Agenda','Kerncijfers'].includes(k)?'wide':'')} data-group="widgets" data-idx={i}><div className="widgetTools" aria-hidden={!custom}><div className="widgetClip"><div className="widgetbar"><Handle label={k} group="widgets" index={i} move={j=>setLayout(reorder(layout,i,j))}/><b>{k}</b><button aria-label={'Verwijder widget '+k} onClick={()=>setLayout(layout.filter(v=>v!==k))} title={"Verwijder "+k}>×</button></div></div></div>{widgets[k]}</div>)}</div>{!layout.length&&!custom&&<EmptyState title="Je overzicht is leeg" body="Kies welke cijfers en grafieken je wilt volgen." action="Widgets kiezen" onAction={()=>C(true)}/>}<div className="layoutTools">{custom&&<><h2>Widgets toevoegen</h2><div className="actions">{Object.keys(widgets).filter(k=>!layout.includes(k)).map(k=><button key={k} onClick={()=>setLayout([...layout,k])}>＋ {k}</button>)}</div><p className="sub">Versleep de drie streepjes of gebruik de pijltjestoetsen.</p></>}<button aria-pressed={custom} onClick={()=>{C(!custom);if(custom)notify('Indeling bijgewerkt.')}}>{custom?'Indeling afronden':'Overzicht aanpassen'}</button></div></>
 }
