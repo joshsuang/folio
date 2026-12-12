@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+private/
+*.xlsx
+*.csv
+*.tsbuildinfo
+.env*.local
+Folio-backup-*.json
